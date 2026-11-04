@@ -132,6 +132,7 @@ ignored = ["parking_lot", "rspack_tracing_perfetto"]
 parking_lot = { workspace = true, features = ["nightly"] }
 
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
+rspack_plugin_native = { workspace = true }
 rspack_tracing = { workspace = true }
 sftrace-setup  = { workspace = true, optional = true }
 

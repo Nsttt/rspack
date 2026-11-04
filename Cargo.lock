@@ -4194,6 +4194,7 @@ dependencies = [
  "rspack_plugin_mf",
  "rspack_plugin_module_info_header",
  "rspack_plugin_module_replacement",
+ "rspack_plugin_native",
  "rspack_plugin_no_emit_on_errors",
  "rspack_plugin_progress",
  "rspack_plugin_real_content_hash",
@@ -4750,6 +4751,10 @@ dependencies = [
  "quote",
  "syn 2.0.119",
 ]
+
+[[package]]
+name = "rspack_native_sdk"
+version = "0.103.0-beta.1"
 
 [[package]]
 name = "rspack_node"
@@ -5324,6 +5329,26 @@ dependencies = [
  "rspack_paths",
  "rspack_regex",
  "rustc-hash",
+ "tracing",
+]
+
+[[package]]
+name = "rspack_plugin_native"
+version = "0.103.0-beta.1"
+dependencies = [
+ "async-trait",
+ "libloading",
+ "rspack_cacheable",
+ "rspack_core",
+ "rspack_error",
+ "rspack_hash",
+ "rspack_hook",
+ "rspack_loader_runner",
+ "rspack_native_sdk",
+ "rspack_paths",
+ "rspack_util",
+ "rustc-hash",
+ "tokio",
  "tracing",
 ]
 

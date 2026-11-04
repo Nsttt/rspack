@@ -1,0 +1,13 @@
+[package]
+edition = "2024"
+name    = "graph-report-rs"
+publish = false
+version = "0.1.0"
+
+[lib]
+crate-type = ["cdylib"]
+name       = "graph_report_rs"
+
+[dependencies]
+rspack_native_sdk = { workspace = true }
+serde_json        = { workspace = true }

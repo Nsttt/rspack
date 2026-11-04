@@ -64,6 +64,7 @@ export * from './ModuleChunkFormatPlugin';
 export * from './ModuleConcatenationPlugin';
 export * from './ModuleInfoHeaderPlugin';
 export * from './NamedChunkIdsPlugin';
+export * from './NativePlugin';
 export * from './NamedModuleIdsPlugin';
 export * from './NaturalChunkIdsPlugin';
 export * from './NaturalModuleIdsPlugin';

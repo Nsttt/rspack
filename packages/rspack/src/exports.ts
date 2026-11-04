@@ -261,6 +261,7 @@ export const webworker: Webworker = { WebWorkerTemplatePlugin };
 import {
   CssChunkingPlugin,
   LimitChunkCountPlugin,
+  NativePlugin,
   RealContentHashPlugin,
   RemoveDuplicateModulesPlugin,
   RsdoctorPlugin,
@@ -443,6 +444,10 @@ interface Experiments {
   };
   CssChunkingPlugin: typeof CssChunkingPlugin;
   createNativePlugin: typeof createNativePlugin;
+  /**
+   * Note: This plugin is a proof of concept.
+   */
+  NativePlugin: typeof NativePlugin;
   VirtualModulesPlugin: typeof VirtualModulesPlugin;
   ids: {
     SyncModuleIdsPlugin: typeof SyncModuleIdsPlugin;
@@ -497,6 +502,7 @@ export const experiments: Experiments = {
   },
   CssChunkingPlugin,
   createNativePlugin,
+  NativePlugin,
   VirtualModulesPlugin,
   ids: {
     SyncModuleIdsPlugin,

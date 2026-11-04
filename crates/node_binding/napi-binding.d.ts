@@ -583,6 +583,7 @@ export declare enum BuiltinPluginName {
   RemoveEmptyChunksPlugin = 'RemoveEmptyChunksPlugin',
   EnsureChunkConditionsPlugin = 'EnsureChunkConditionsPlugin',
   CaseSensitivePlugin = 'CaseSensitivePlugin',
+  NativePlugin = 'NativePlugin',
   DataUriPlugin = 'DataUriPlugin',
   FileUriPlugin = 'FileUriPlugin',
   RuntimePlugin = 'RuntimePlugin',
@@ -2806,6 +2807,14 @@ export interface RawModuleRuleUse {
   cache: boolean
   optionsCacheKey: string
   codeFilter?: string | RegExp
+}
+
+/** Options of `experiments.NativePlugin`. */
+export interface RawNativePluginOptions {
+  /** Absolute path of the dynamic library. */
+  path: string
+  /** Plugin options, serialized as JSON. */
+  options?: string
 }
 
 export interface RawNewCache {

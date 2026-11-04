@@ -69,6 +69,7 @@ json-strip-comments = { version = "3.1.2", default-features = false }
 lightningcss        = { version = "1.0.0-alpha.72", default-features = false, features = ["serde"] }
 linked-hash-map     = { version = "0.5.6", default-features = false }
 md4                 = { version = "0.10.2", default-features = false }
+libloading          = { version = "0.9.0", default-features = false }
 memchr              = { version = "2.8.3", default-features = false }
 micromegas-perfetto = { version = "0.9.0", default-features = false }
 miette              = { version = "7.6.0", default-features = false }
@@ -202,6 +203,7 @@ rspack_macros                          = { version = "=0.103.0-beta.1", path = "
 rspack_napi                            = { version = "=0.103.0-beta.1", path = "crates/rspack_napi", default-features = false }
 rspack_napi_macros                     = { version = "=0.103.0-beta.1", path = "crates/rspack_napi_macros", default-features = false }
 rspack_parallel                        = { version = "=0.103.0-beta.1", path = "crates/rspack_parallel", default-features = false }
+rspack_native_sdk                      = { version = "=0.103.0-beta.1", path = "crates/rspack_native_sdk", default-features = false }
 rspack_paths                           = { version = "=0.103.0-beta.1", path = "crates/rspack_paths", default-features = false }
 rspack_plugin_asset                    = { version = "=0.103.0-beta.1", path = "crates/rspack_plugin_asset", default-features = false }
 rspack_plugin_banner                   = { version = "=0.103.0-beta.1", path = "crates/rspack_plugin_banner", default-features = false }
@@ -232,6 +234,7 @@ rspack_plugin_mf                       = { version = "=0.103.0-beta.1", path = "
 rspack_plugin_module_info_header       = { version = "=0.103.0-beta.1", path = "crates/rspack_plugin_module_info_header", default-features = false }
 rspack_plugin_module_replacement       = { version = "=0.103.0-beta.1", path = "crates/rspack_plugin_module_replacement", default-features = false }
 rspack_plugin_no_emit_on_errors        = { version = "=0.103.0-beta.1", path = "crates/rspack_plugin_no_emit_on_errors", default-features = false }
+rspack_plugin_native                   = { version = "=0.103.0-beta.1", path = "crates/rspack_plugin_native", default-features = false }
 rspack_plugin_progress                 = { version = "=0.103.0-beta.1", path = "crates/rspack_plugin_progress", default-features = false }
 rspack_plugin_real_content_hash        = { version = "=0.103.0-beta.1", path = "crates/rspack_plugin_real_content_hash", default-features = false }
 rspack_plugin_remove_duplicate_modules = { version = "=0.103.0-beta.1", path = "crates/rspack_plugin_remove_duplicate_modules", default-features = false }

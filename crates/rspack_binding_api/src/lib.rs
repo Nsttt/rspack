@@ -312,6 +312,8 @@ impl JsCompiler {
       plugins.push(Box::new(
         rspack_loader_preact_refresh::PreactRefreshLoaderPlugin::new(),
       ));
+      #[cfg(not(target_family = "wasm"))]
+      plugins.push(Box::new(rspack_plugin_native::NativeLoaderPlugin::new()));
 
       let tsfn = env
         .create_function("cleanup_revoked_modules", cleanup_revoked_modules)?

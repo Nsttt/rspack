@@ -15,6 +15,7 @@ mod raw_lazy_compilation;
 mod raw_lightning_css_minimizer;
 mod raw_limit_chunk_count;
 mod raw_mf;
+mod raw_native;
 mod raw_normal_replacement;
 mod raw_progress;
 mod raw_runtime_chunk;
@@ -210,6 +211,7 @@ pub enum BuiltinPluginName {
   RemoveEmptyChunksPlugin,
   EnsureChunkConditionsPlugin,
   CaseSensitivePlugin,
+  NativePlugin,
   DataUriPlugin,
   FileUriPlugin,
   RuntimePlugin,
@@ -653,6 +655,26 @@ impl<'a> BuiltinPlugin<'a> {
       }
       BuiltinPluginName::EnsureChunkConditionsPlugin => {
         plugins.push(EnsureChunkConditionsPlugin::default().boxed())
+      }
+      BuiltinPluginName::NativePlugin => {
+        let raw = downcast_into::<self::raw_native::RawNativePluginOptions>(self.options)
+          .map_err(|report| napi::Error::from_reason(report.to_string()))?;
+        #[cfg(not(target_family = "wasm"))]
+        {
+          let plugin = rspack_plugin_native::NativePlugin::create(
+            &raw.path,
+            raw.options.as_deref().unwrap_or_default(),
+          )
+          .map_err(|e| napi::Error::from_reason(e.to_string()))?;
+          plugins.push(plugin.boxed());
+        }
+        #[cfg(target_family = "wasm")]
+        {
+          return Err(napi::Error::from_reason(format!(
+            "NativePlugin is not supported in the WebAssembly build: {}",
+            raw.path
+          )));
+        }
       }
       BuiltinPluginName::CaseSensitivePlugin => {
         plugins.push(CaseSensitivePlugin::default().boxed())

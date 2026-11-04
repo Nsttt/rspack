@@ -24,6 +24,11 @@ import type {
 } from './types';
 
 export const BUILTIN_LOADER_PREFIX = 'builtin:';
+/**
+ * Loaders compiled to native dynamic libraries and run by Rust over a C ABI.
+ * Like builtin loaders, their options are passed to Rust as JSON.
+ */
+export const NATIVE_LOADER_PREFIX = 'native:';
 
 export interface ComposeJsUseOptions {
   context: RawOptions['context'];
@@ -542,7 +547,10 @@ function createRawModuleRuleUsesImpl(
     let o: string | undefined;
     let fingerprintOptions = use.options;
     let isBuiltin = false;
-    if (use.loader.startsWith(BUILTIN_LOADER_PREFIX)) {
+    if (
+      use.loader.startsWith(BUILTIN_LOADER_PREFIX) ||
+      use.loader.startsWith(NATIVE_LOADER_PREFIX)
+    ) {
       const temp = getBuiltinLoaderOptions(use.loader, use.options, options);
       fingerprintOptions = temp;
       // keep json with indent so miette can show pretty error
